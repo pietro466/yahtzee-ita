@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yahtzee ITA</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="app-title">Yahtzee ITA</div>
+      <button id="newGameBtn" class="btn btn-secondary">Nuova partita</button>
+    </header>
+    <main class="app-main">
+      <section class="game-status">
+        <div><span>Giocatore attivo:</span><strong id="currentPlayerName"></strong></div>
+        <div><span>Turno:</span><strong id="turnCounter"></strong></div>
+        <div><span>Lanci rimasti:</span><strong id="rollsLeft"></strong></div>
+      </section>
+      <section class="dice-area">
+        <div id="diceContainer" class="dice-container"></div>
+        <button id="rollBtn" class="btn btn-primary">Lancia dadi</button>
+      </section>
+      <section class="scoreboard">
+        <h2>Tabellone punteggi</h2>
+        <div id="scoreboardContainer" class="scoreboard-grid"></div>
+      </section>
+      <section class="leaderboard">
+        <h2>Classifica</h2>
+        <ul id="leaderboardList" class="leaderboard-list"></ul>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+    <div id="modeDialog" class="modal hidden">
+      <div class="modal-content">
+        <h2>Nuova partita</h2>
+        <label>Modalità:<select id="gameModeSelect">
+          <option value="single">Single player</option>
+          <option value="local">Multiplayer locale</option>
+          <option value="ai">Vs Computer</option>
+        </select></label>
+        <label>Numero giocatori (solo locale):<input id="playerCountInput" type="number" min="2" max="4" value="2" /></label>
+        <button id="startGameBtn" class="btn btn-primary">Avvia</button>
+        <button id="cancelGameBtn" class="btn btn-secondary">Annulla</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
