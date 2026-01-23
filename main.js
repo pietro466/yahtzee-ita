@@ -59,11 +59,12 @@ function render() {
   if (!game) return;
   
   // Status con AI turn indicator
-  const playerName = game.currentPlayer.name + (game.currentPlayer.isAI ? " (AI)" : "");
-  const aiStatus = game.isAiTurnInProgress ? " 🤖 sta pensando..." : "";
-  document.getElementById("currentPlayerName").textContent = playerName + aiStatus;
-  document.getElementById("turnCounter").textContent = `${game.turnNumber}`;
-  document.getElementById("rollsLeft").textContent = `${game.rollsLeft}`;
+const playerName = game.currentPlayer.name + (game.currentPlayer.isAI ? " (AI)" : "");
+const aiStatus = game.isAiTurnInProgress ? " 🤖 sta pensando..." : "";
+document.getElementById("currentPlayerName").textContent = playerName + aiStatus;
+document.getElementById("turnCounter").textContent = `${game.turnNumber}`;
+document.getElementById("rollsLeft").textContent = `${game.rollsLeft}`;
+
   
   renderDice();
   renderScoreboard();
