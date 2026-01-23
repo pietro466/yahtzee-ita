@@ -80,26 +80,20 @@ function renderDice() {
   container.innerHTML = "";
   game.dice.forEach(die => {
     const el = document.createElement("div");
-    el.className = "die" + (die.locked ? " locked" : "");
+    el.className = `die${die.locked ? " locked" : ""} show-${die.value}`;
     el.dataset.id = die.id;
-    el.addEventListener("click", () => {
-      if (!game || game.isFinished || game.currentPlayer.isAI || game.isAiTurnInProgress) return;
-      game.toggleDieLock(die.id);
-      renderDice();
-    });
-    const face = document.createElement("div");
-    face.className = "die-face";
-    const pipPositions = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-    for (let i = 1; i <= 9; i++) {
-      const pip = document.createElement("div");
-      pip.className = "pip";
-      if (pipPositions[die.value].includes(i)) pip.classList.add("visible");
-      face.appendChild(pip);
-    }
-    el.appendChild(face);
-    container.appendChild(el);
-  });
-}
+    
+    el.innerHTML = `
+      <div class="cube">
+        <div class="face front">
+          <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+          <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+          <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+        </div>
+        <div class="face back">
+          <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+          <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+          <div
 
 function renderScoreboard() {
   const container = document.getElementById("scoreboardContainer");
