@@ -25,14 +25,117 @@ body { display:flex; justify-content:center; }
 .btn-primary { background:linear-gradient(135deg,#38bdf8,#0ea5e9); color:#0b1220; box-shadow:0 14px 30px rgba(56,189,248,0.55); }
 .btn-primary:active { transform:translateY(1px) scale(0.98); }
 .btn-secondary { background:rgba(15,23,42,0.85); color:var(--text); border:1px solid rgba(148,163,184,0.4); }
-.dice-area { margin-top:4px; padding:14px 12px; border-radius:var(--radius-lg); background:radial-gradient(circle at top left,rgba(56,189,248,0.08),transparent 60%),radial-gradient(circle at bottom right,rgba(241,245,249,0.04),transparent 55%),var(--surface-soft); box-shadow:0 18px 45px rgba(15,23,42,0.9); display:flex; flex-direction:column; gap:12px; }
-.dice-container { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-.die { width:56px; height:56px; border-radius:20px; background:radial-gradient(circle at top left,#f9fafb,#e5e7eb); box-shadow:0 14px 30px rgba(15,23,42,0.55); position:relative; cursor:pointer; transition:transform var(--transition-med),box-shadow var(--transition-med),border-color var(--transition-fast); border:2px solid transparent; }
-.die.locked { transform:translateY(2px) scale(0.96); box-shadow:0 4px 12px rgba(15,23,42,0.5); border-color:rgba(34,197,94,0.85); background:radial-gradient(circle at top left,#e5fbe9,#d1fae5); }
-.die-face { width:100%; height:100%; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:8px; gap:2px; }
-.pip { width:8px; height:8px; border-radius:999px; background:#0f172a; opacity:0; }
-.pip.visible { opacity:1; }
-.die.rolling { animation:roll 600ms cubic-bezier(0.22,1,0.36,1); }
+/* Dice area 3D */
+.dice-area {
+  margin-top: 4px;
+  padding: 14px 12px;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at top left, rgba(56,189,248,0.08), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(241,245,249,0.04), transparent 55%),
+              var(--surface-soft);
+  box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dice-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  perspective: 1000px; /* Spazio 3D */
+}
+
+.die {
+  width: 64px;
+  height: 64px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin: 0 4px;
+}
+
+.die:hover:not(.locked) {
+  transform: scale(1.05);
+}
+
+.die.locked {
+  transform: scale(0.95) translateY(4px);
+}
+
+/* Cubo 3D */
+.die .cube {
+  width: 64px;
+  height: 64px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.die .face {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(145deg, #f9fafb, #e5e7eb);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 20px rgba(15,23,42,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 6px;
+  gap: 2px;
+}
+
+/* Posizioni facce cubo 3D */
+.die .front   { transform: translateZ(32px); }
+.die .back    { transform: translateZ(-32px) rotateY(180deg); }
+.die .right   { transform: translateX(32px) rotateY(90deg); }
+.die .left    { transform: translateX(-32px) rotateY(-90deg); }
+.die .top     { transform: translateY(-32px) rotateX(90deg); }
+.die .bottom  { transform: translateY(32px) rotateX(-90deg); }
+
+/* Posizioni pip per ogni faccia */
+.die .pip {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #334155, #0f172a);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* Show-1 to show-6: quale faccia mostrare */
+.die.show-1 .front { transform: translateZ(32px); }
+.die.show-2 .top { transform: translateY(-32px) rotateX(90deg); }
+.die.show-3 .right { transform: translateX(32px) rotateY(90deg); }
+.die.show-4 .back { transform: translateZ(-32px) rotateY(180deg); }
+.die.show-5 .front { transform: translateZ(32px); }
+.die.show-6 .bottom { transform: translateY(32px) rotateX(-90deg); }
+
+/* Animazione rotazione 3D */
+@keyframes roll3d {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25% { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg); }
+  50% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg); }
+  75% { transform: rotateX(1080deg) rotateY(540deg) rotateZ(270deg); }
+  100% { transform: rotateX(1440deg) rotateY(720deg) rotateZ(360deg); }
+}
+
+.die.rolling .cube {
+  animation: roll3d 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Lock visual */
+.die.locked .cube {
+  border: 3px solid rgba(34,197,94,0.8);
+  box-shadow: 
+    0 4px 12px rgba(34,197,94,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
 @keyframes roll { 0%{transform:translateY(0) rotate3d(0,0,0,0deg);} 30%{transform:translateY(-12px) rotate3d(1,1,0,22deg);} 70%{transform:translateY(1px) rotate3d(1,-1,0,-18deg);} 100%{transform:translateY(0) rotate3d(0,0,0,0deg);} }
 .scoreboard { margin-top:2px; padding:12px 10px; border-radius:var(--radius-lg); background:linear-gradient(145deg,rgba(15,23,42,0.96),rgba(15,23,42,0.99)); box-shadow:0 16px 40px rgba(15,23,42,0.85); }
 .scoreboard h2,.leaderboard h2 { margin:0 0 8px; font-size:15px; font-weight:600; color:var(--text-soft); }
